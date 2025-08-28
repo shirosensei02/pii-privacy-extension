@@ -1,0 +1,15 @@
+{
+    "name": "pii-firewall-extension",
+    "version": "0.1.0",
+    "scripts": {
+        "build": "esbuild --bundle background.ts --outfile=background.js --format=esm --platform=browser && esbuild --bundle content.ts --outfile=content.js --format=iife && esbuild --bundle inject.ts --outfile=inject.js --format=iife && esbuild --bundle popup/popup.ts --outfile=popup/popup.js --format=iife && esbuild --bundle options/options.ts --outfile=options/options.js --format=iife && esbuild --bundle sanitizeStream.ts --outfile=sanitizeStream.js --format=iife && esbuild --bundle redactEngine.ts --outfile=redactEngine.js --format=iife && esbuild --bundle policy.ts --outfile=policy.js --format=iife"
+    },
+    "devDependencies": {
+        "@types/chrome": "^0.1.4",
+        "esbuild": "^0.25.9",
+        "typescript": "^5.5.0"
+    },
+    "dependencies": {
+        "onnxruntime-web": "^1.22.0"
+    }
+}

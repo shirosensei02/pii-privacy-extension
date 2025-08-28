@@ -1,0 +1,37 @@
+{
+    "manifest_version": 3,
+    "name": "PII Firewall for LLMs",
+    "description": "Redacts PII before it leaves your browser when using LLM sites (ChatGPT, Claude, Gemini, etc.)",
+    "version": "0.1.0",
+    "permissions": ["storage", "scripting", "activeTab"],
+    "host_permissions": ["<all_urls>"],
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "action": {
+      "default_popup": "popup/popup.html",
+      "default_title": "PII Firewall",
+      "default_icon": {
+        "16": "icon/icon16.png",
+        "48": "icon/icon48.png",
+        "128": "icon/icon128.png"
+      }
+    },
+    "options_page": "options/options.html",
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "css": ["styles/chips.css"],
+        "run_at": "document_idle"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["inject.js"],
+        "matches": ["<all_urls>"]
+      }
+    ]
+  }
+  
